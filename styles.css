@@ -1,0 +1,193 @@
+/* 「任务状态图例」插件设置页样式 */
+
+/* ---------- 通用小部件 ---------- */
+
+.tsl-swatch {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	border-radius: var(--radius-s);
+	background: var(--background-modifier-form-field);
+	font-size: 11px;
+}
+
+.tsl-swatch .svg-icon {
+	width: 14px;
+	height: 14px;
+}
+
+.tsl-swatch-strike {
+	text-decoration: line-through;
+}
+
+.tsl-marker {
+	flex: 0 0 auto;
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-smaller);
+	color: var(--text-faint);
+}
+
+.tsl-controls {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	flex: 0 0 auto;
+}
+
+button.tsl-icon-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	background: transparent;
+	box-shadow: none;
+	border: none;
+	border-radius: var(--radius-s);
+	color: var(--text-faint);
+	cursor: pointer;
+}
+
+button.tsl-icon-button:hover {
+	background: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+.tsl-handle .svg-icon,
+.tsl-icon-button .svg-icon {
+	width: 14px;
+	height: 14px;
+}
+
+.tsl-hint {
+	margin: 6px 0 4px;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-faint);
+	line-height: 1.5;
+}
+
+/* 已启用的开关按钮（图标、删除线、加入循环）统一高亮 */
+.tsl-settings .tsl-active {
+	color: var(--interactive-accent);
+}
+
+/* ---------- 循环顺序 ---------- */
+
+.tsl-cycle {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin-bottom: 4px;
+	padding: 3px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	background: var(--background-secondary);
+}
+
+.tsl-cycle-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 6px;
+	border-radius: var(--radius-s);
+	background: var(--background-primary);
+	cursor: grab;
+}
+
+.tsl-cycle-row:hover {
+	background: var(--background-modifier-hover);
+}
+
+.tsl-cycle-row:active {
+	cursor: grabbing;
+}
+
+.tsl-cycle-row.tsl-dragging {
+	opacity: 0.4;
+}
+
+.tsl-cycle-row.tsl-dragover {
+	box-shadow: inset 0 2px 0 0 var(--interactive-accent);
+}
+
+.tsl-handle {
+	display: flex;
+	align-items: center;
+	flex: 0 0 auto;
+	color: var(--text-faint);
+}
+
+.tsl-step {
+	flex: 0 0 auto;
+	width: 17px;
+	height: 17px;
+	line-height: 17px;
+	text-align: center;
+	font-size: 10px;
+	font-variant-numeric: tabular-nums;
+	color: var(--text-muted);
+	background: var(--background-modifier-border);
+	border-radius: 50%;
+}
+
+.tsl-cycle-name {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: var(--font-ui-small);
+	color: var(--text-normal);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* ---------- 状态列表 ---------- */
+
+.tsl-status-setting .setting-item-info {
+	margin-right: 12px;
+}
+
+.tsl-setting-name {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+input.tsl-setting-nameinput {
+	width: 150px;
+}
+
+.tsl-status-setting .setting-item-control {
+	gap: 4px;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+}
+
+/* ---------- 弹窗里的候选项 ---------- */
+
+.tsl-icon-suggestion {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.tsl-icon-suggestion-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	color: var(--text-muted);
+}
+
+.tsl-icon-suggestion-icon .svg-icon {
+	width: 16px;
+	height: 16px;
+}
+
+.tsl-icon-suggestion-name {
+	flex: 1 1 auto;
+}

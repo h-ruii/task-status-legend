@@ -1,0 +1,10 @@
+{
+	"id": "task-status-legend",
+	"name": "Task Status Legend",
+	"version": "3.6.0",
+	"minAppVersion": "1.4.0",
+	"description": "Manage custom task statuses in one place: scan the statuses your vault uses, name and color them, give them icons, set the checkbox click cycle, and change any list item's status from the context menu.",
+	"author": "h-ruii",
+	"authorUrl": "https://github.com/h-ruii",
+	"isDesktopOnly": false
+}
