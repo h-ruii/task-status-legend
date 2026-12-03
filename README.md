@@ -4,6 +4,8 @@
 
 Manage custom task statuses — the character inside `- [ ]` — in one place.
 
+![Custom statuses in a note, and the right-click menu to change a task's status](https://raw.githubusercontent.com/h-ruii/task-status-legend/main/docs/context-menu.png)
+
 ## Features
 
 - **Scan your vault** for the statuses you actually use, with task and file counts for each.
@@ -21,6 +23,8 @@ Manage custom task statuses — the character inside `- [ ]` — in one place.
 | General | Apply styles to notes · color task text · click a checkbox to cycle · rescan automatically after edits · sort order · excluded folders |
 | Click cycle | Drag rows or use the arrows to reorder; add or remove statuses |
 | Statuses | Name, color, icon, strikethrough, add to / remove from cycle, delete unused statuses, create a new status |
+
+![Status list in the settings: usage counts, name, color, icon, strikethrough, cycle](https://raw.githubusercontent.com/h-ruii/task-status-legend/main/docs/settings.png)
 
 The vault is scanned when you first open the settings page (or run *Rescan task statuses*), never during startup, so the plugin does not slow Obsidian down. Discovered statuses are remembered, so styles apply right away on the next launch.
 

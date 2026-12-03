@@ -1,6 +1,7 @@
 name: Release
 
-# Push a tag equal to the version in manifest.json (e.g. 1.2.3, no "v") to publish a draft release.
+# Push an annotated tag equal to the version in manifest.json (e.g. 1.2.3, no "v") to publish a draft release.
+# The tag message becomes the release notes:  git tag -a 1.2.3 -m "What changed"
 on:
   push:
     tags:
@@ -8,19 +9,34 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # actions/checkout drops the tag annotation; fetch it again so --notes-from-tag can read it
+      - name: Fetch tag annotation
+        run: git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
 
       - name: Check tag matches manifest version
         run: |
           v=$(node -p "require('./manifest.json').version")
           [ "$v" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != manifest version $v"; exit 1; }
 
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            main.js
+            styles.css
+
       - name: Create draft release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --draft main.js manifest.json styles.css
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-from-tag --draft main.js manifest.json styles.css
